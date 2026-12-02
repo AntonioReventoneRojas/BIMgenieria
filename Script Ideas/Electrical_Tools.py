@@ -24,3 +24,9 @@ listtab = {tabA , tabB, tabC}
 
 for i in listtab:
     print(f"El desbalanceo del tablero es:", round(i.desbalanceo(),2),"%")
+
+    # Asignar el resultado a la variable OUT
+    if faltantes:
+        result = "Todas las vistas tienen nivel asociado."
+    else:
+        result = "Los siguientes niveles no se encuentran en el proyecto: \n{}".format{faltantes}

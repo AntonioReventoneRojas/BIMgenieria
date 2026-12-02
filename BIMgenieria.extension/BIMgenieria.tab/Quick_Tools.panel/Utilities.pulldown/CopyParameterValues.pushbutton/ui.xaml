@@ -1,0 +1,57 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Copy parameters"
+        Width="550"
+        Height="155"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        ShowInTaskbar="False">
+
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="22"/>
+            <RowDefinition Height="34"/>
+            <RowDefinition Height="38"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/>
+            <ColumnDefinition Width="10"/>
+            <ColumnDefinition Width="225"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Grid.Column="0"
+                   Text="Parameter's values to copy from:"
+                   VerticalAlignment="Center"/>
+
+        <TextBlock Grid.Row="0"
+                   Grid.Column="2"
+                   Text="Parameter to write:"
+                   VerticalAlignment="Center"/>
+
+        <ComboBox x:Name="source_cb"
+                  Grid.Row="1"
+                  Grid.Column="0"
+                  Height="23"
+                  VerticalAlignment="Top"
+                  IsTextSearchEnabled="True"/>
+
+        <ComboBox x:Name="target_cb"
+                  Grid.Row="1"
+                  Grid.Column="2"
+                  Height="23"
+                  VerticalAlignment="Top"
+                  IsTextSearchEnabled="True"/>
+
+        <Button x:Name="rewrite_btn"
+                Grid.Row="2"
+                Grid.Column="0"
+                Grid.ColumnSpan="3"
+                Width="165"
+                Height="23"
+                Content="Rewrite ---->"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"/>
+    </Grid>
+</Window>

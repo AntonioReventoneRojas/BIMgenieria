@@ -1,0 +1,11 @@
+layout:
+  - Info
+  - Utils
+  - View
+  - Model
+  - Electrical
+  - Plumbing
+  - HVAC
+  - Telecom
+  - Quick_Tools
+  - Lab

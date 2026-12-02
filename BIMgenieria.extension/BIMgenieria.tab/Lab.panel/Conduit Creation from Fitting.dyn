@@ -1,0 +1,824 @@
+{
+  "Uuid": "bd225db4-292d-4297-9feb-fe72f2f93138",
+  "IsCustomNode": false,
+  "Description": "",
+  "Name": "Conduit Creation from Fitting",
+  "ElementResolver": {
+    "ResolutionMap": {
+      "Vector": {
+        "Key": "Autodesk.DesignScript.Geometry.Vector",
+        "Value": "ProtoGeometry.dll"
+      }
+    }
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CustomNodes.Function, DynamoCore",
+      "FunctionSignature": "1aeb9ac2-54f1-4786-b432-6208fdb09eb9",
+      "FunctionType": "Graph",
+      "NodeType": "FunctionNode",
+      "Id": "0ab7bc1e942d4ddb87d293a587de0720",
+      "Inputs": [
+        {
+          "Id": "3bc4501f55514205ac35ba8d9ceb085e",
+          "Name": "Lines",
+          "Description": "var[]..[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "227c70c943f943dd98e6ebe987c6796d",
+          "Name": "ConduitType",
+          "Description": "var[]..[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "f6a5ae1ea3c2497f92e2844e72594bb8",
+          "Name": "level",
+          "Description": "var[]..[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "761b4febf7d64917aad3537242df61b3",
+          "Name": "Diameter",
+          "Description": "var[]..[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "7502090173874be39fdcac83ee8dbda4",
+          "Name": "Conduits",
+          "Description": "return value",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Creates conduits by Line, ConduitType, Level and Diameter"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CustomNodes.Function, DynamoCore",
+      "FunctionSignature": "1c749b42-28ba-4a9b-948c-6a0cf9194eb0",
+      "FunctionType": "Graph",
+      "NodeType": "FunctionNode",
+      "Id": "847abeb506c74cfe87e3c8c222c31162",
+      "Inputs": [
+        {
+          "Id": "c8cb4a37638949cb843ae79dd12d147e",
+          "Name": "element",
+          "Description": "var[]..[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "fe855160b9f3417fa1bb0bf3a83732a3",
+          "Name": "Connectors",
+          "Description": "return value",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "61bb4f79cc67425c8ea68aa15627e489",
+          "Name": "Points",
+          "Description": "return value",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "eee46751d0064c64a96ba95b25d4a324",
+          "Name": "FlowDirection",
+          "Description": "return value",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "cc617ab90b094a2b95f00864f7cc52ab",
+          "Name": "Direction",
+          "Description": "return value",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "4538180c44fc48c7856433281a58d1be",
+          "Name": "ConnectedElements",
+          "Description": "return value",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "21f4ef40b0dd43c19f6de158a13469d8",
+          "Name": "Height",
+          "Description": "return value",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "f3db5df86f504ccf9818c23e407400d8",
+          "Name": "Width",
+          "Description": "return value",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "66a4da0ca239426dbfebd4ccd1fe5d53",
+          "Name": "Radius",
+          "Description": "return value",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "aac0256001ef474fb42d7a71bae27afb",
+          "Name": "Shape",
+          "Description": "return value",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "4e5ed4a8936c4e4aa2180d00f0dcecd1",
+          "Name": "System",
+          "Description": "return value",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "d42e9c7739f64d33b57f6bea6053a106",
+          "Name": "SystemType",
+          "Description": "return value",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "40b1aef390284c57847e65ade71ccd1f",
+          "Name": "ConnectorSystemType",
+          "Description": "return value",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "4bc8d54479f44449b46739289dcbb3de",
+          "Name": "Description",
+          "Description": "return value",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "This node will return the connectors and a lot of information about those connectors of the input elements"
+    },
+    {
+      "ConcreteType": "Dynamo.Nodes.DSModelElementSelection, DSRevitNodesUI",
+      "NodeType": "ExtensionNode",
+      "InstanceId": [
+        "a4d9d330-8a2c-439f-b026-cca1450d2c6e-000a81a4"
+      ],
+      "Id": "1954ad5e627a4cdcb25a36bb22c770b2",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "9151844e42b84c0ea82f8df0b1e89ddf",
+          "Name": "Element",
+          "Description": "The selected elements.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CustomNodes.Function, DynamoCore",
+      "FunctionSignature": "2be4e33c-6d0e-4d4e-b305-c72ac8463407",
+      "FunctionType": "Graph",
+      "NodeType": "FunctionNode",
+      "Id": "6f9396b2040445a3b08275e191dcc72c",
+      "Inputs": [
+        {
+          "Id": "485e663544a7441788812d794997c28d",
+          "Name": "connector",
+          "Description": "var[]..[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "ddae1f02479c452eb0428b7870fd07eb",
+          "Name": "IsConnected",
+          "Description": "return value",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Returns a boolean indicating whether the connector is connected to a connector on different element"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "DSCore.List.FilterByBoolMask@var[]..[],var[]..[]",
+      "Id": "dfb52256ce2041dcb88d5ed555b4a6c7",
+      "Inputs": [
+        {
+          "Id": "b07d2701885241f1b9747836e1474c6b",
+          "Name": "list",
+          "Description": "List to filter.\n\nvar[]..[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "3595a84eecde4fdd87b7c653f74206ab",
+          "Name": "mask",
+          "Description": "List of booleans representing a mask.\n\nvar[]..[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "86c89e86dde1431e8dfc27dbcce2bcae",
+          "Name": "in",
+          "Description": "Items whose mask index is true.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "4816e6c20ae54637bcdd34077f7d1237",
+          "Name": "out",
+          "Description": "Items whose mask index is false.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Filters a sequence by looking up corresponding indices in a separate list of booleans.\n\nList.FilterByBoolMask (list: var[]..[], mask: var[]..[]): var[]..[]"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Revit.Elements.Element.Parameters",
+      "Id": "1fd2ea25ddcd478b911d2ad632c31906",
+      "Inputs": [
+        {
+          "Id": "aa4718daed0640ebb46288fe8c526769",
+          "Name": "element",
+          "Description": "Revit.Elements.Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "489db77a92814e368e21e114e46695df",
+          "Name": "Parameter[]",
+          "Description": "Parameter[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Obtain all of the Parameters from an Element, sorted by Name.\n\nElement.Parameters: Parameter[]"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CustomNodes.Function, DynamoCore",
+      "FunctionSignature": "2a7910e0-eedd-4c36-a10d-4b2d998f4808",
+      "FunctionType": "Graph",
+      "NodeType": "FunctionNode",
+      "Id": "29092aa289dd4c508ca1071b1d3a9301",
+      "Inputs": [
+        {
+          "Id": "ccd8c08c69524bbca0b74651993af7bc",
+          "Name": "connector",
+          "Description": "var[]..[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "1c1e69b409d8485799169868366e406a",
+          "Name": "Direction",
+          "Description": "return value",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Returns the direction of the CoordinateSystem of the Connector"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "NodeType": "CodeBlockNode",
+      "Code": "1;",
+      "Id": "7690aa8cfe154a0685f523f9d12d2554",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "d7e5c0d0bfd949af8473138a4c8e35b3",
+          "Name": "",
+          "Description": "Value of expression at line 1",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Allows for DesignScript code to be authored directly"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Autodesk.DesignScript.Geometry.Vector.Scale@double",
+      "Id": "3cb715ef8fb44e309a02ae8fe5a6d2f8",
+      "Inputs": [
+        {
+          "Id": "004c29d10e8e477e9561c612899c8c35",
+          "Name": "vector",
+          "Description": "Autodesk.DesignScript.Geometry.Vector",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "548190d55349462aa49186787bd03ece",
+          "Name": "scale_factor",
+          "Description": "Scale factor\n\ndouble\nDefault value : 1",
+          "UsingDefaultValue": true,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "da8ef032fbd7452d9e8d17ec641b618b",
+          "Name": "Vector",
+          "Description": "Scaled vector",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Scale Vector uniformly around the origin\n\nVector.Scale (scale_factor: double = 1): Vector"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Autodesk.DesignScript.Geometry.Point.Add@Autodesk.DesignScript.Geometry.Vector",
+      "Id": "4ca5f6bad41743cb87d608c81aaf0a74",
+      "Inputs": [
+        {
+          "Id": "1fdf85e8524b43b39951dd343598e712",
+          "Name": "point",
+          "Description": "Autodesk.DesignScript.Geometry.Point",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "f5affe4f501b41cd90814cf438a5a447",
+          "Name": "vectorToAdd",
+          "Description": "Vector",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "11fdc0eefa00433a95ea195b5b2056c8",
+          "Name": "Point",
+          "Description": "Point",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Add a vector to a point. The same as Translate(Vector).\n\nPoint.Add (vectorToAdd: Vector): Point"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CustomNodes.Function, DynamoCore",
+      "FunctionSignature": "3c60a5f1-3978-41f1-83cd-6ad256bf9e6c",
+      "FunctionType": "Graph",
+      "NodeType": "FunctionNode",
+      "Id": "43854d4b244c40e1b3199b960bfbbb9c",
+      "Inputs": [
+        {
+          "Id": "ae8c77e5ee2143f18e3be8305cfe5e80",
+          "Name": "connector",
+          "Description": "var[]..[]",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "a10cd54a61274243a2ffdb549bbacae6",
+          "Name": "Point",
+          "Description": "return value",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Returns the location of a connector"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Autodesk.DesignScript.Geometry.Line.ByStartPointEndPoint@Autodesk.DesignScript.Geometry.Point,Autodesk.DesignScript.Geometry.Point",
+      "Id": "4ae3ff33154e455c9b80ab7991ab801a",
+      "Inputs": [
+        {
+          "Id": "1a3e6e3042a149d99c3184ddb28603cd",
+          "Name": "startPoint",
+          "Description": "Line start point\n\nPoint",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "abfd15384abd4b5b9c9b4fe257164021",
+          "Name": "endPoint",
+          "Description": "Line end point\n\nPoint",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "72da68a69c724769a27098ecaaf34e18",
+          "Name": "Line",
+          "Description": "Line from start and end point",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Creates a straight Line between two input Points.\n\nLine.ByStartPointEndPoint (startPoint: Point, endPoint: Point): Line"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "fe855160b9f3417fa1bb0bf3a83732a3",
+      "End": "485e663544a7441788812d794997c28d",
+      "Id": "b1bfeb4f621b4d8a9c1a09d0b1f7e47c",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "fe855160b9f3417fa1bb0bf3a83732a3",
+      "End": "b07d2701885241f1b9747836e1474c6b",
+      "Id": "20e21f4eca284a0383fed9738b7ed8fe",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "9151844e42b84c0ea82f8df0b1e89ddf",
+      "End": "c8cb4a37638949cb843ae79dd12d147e",
+      "Id": "ed83a4e858824ace8cf781487e466cdc",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "9151844e42b84c0ea82f8df0b1e89ddf",
+      "End": "aa4718daed0640ebb46288fe8c526769",
+      "Id": "e28126006e9f48068936848fccaf5956",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "ddae1f02479c452eb0428b7870fd07eb",
+      "End": "3595a84eecde4fdd87b7c653f74206ab",
+      "Id": "a23502e534174505baee2837f8adf76d",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "4816e6c20ae54637bcdd34077f7d1237",
+      "End": "ccd8c08c69524bbca0b74651993af7bc",
+      "Id": "b7a8908f85154acabd1b5b45bb10ad78",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "4816e6c20ae54637bcdd34077f7d1237",
+      "End": "ae8c77e5ee2143f18e3be8305cfe5e80",
+      "Id": "566d3a94c0184766abcb565c2bba11d2",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "1c1e69b409d8485799169868366e406a",
+      "End": "004c29d10e8e477e9561c612899c8c35",
+      "Id": "9d05bb57d0ad4df0a5cf5b75e397ebbc",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "d7e5c0d0bfd949af8473138a4c8e35b3",
+      "End": "548190d55349462aa49186787bd03ece",
+      "Id": "4a598030ce2d449ebca9affe78ca441a",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "da8ef032fbd7452d9e8d17ec641b618b",
+      "End": "f5affe4f501b41cd90814cf438a5a447",
+      "Id": "8a8c9dba9a4445a7944b4b22bdd36bfc",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "11fdc0eefa00433a95ea195b5b2056c8",
+      "End": "abfd15384abd4b5b9c9b4fe257164021",
+      "Id": "a8432a0c9c19409fbfdf3f59377430c7",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "a10cd54a61274243a2ffdb549bbacae6",
+      "End": "1fdf85e8524b43b39951dd343598e712",
+      "Id": "e1bcc0b48ab64130a1df2250f79c8788",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "a10cd54a61274243a2ffdb549bbacae6",
+      "End": "1a3e6e3042a149d99c3184ddb28603cd",
+      "Id": "0457e6cfc0e547f3bc33b98944cbbf4a",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "72da68a69c724769a27098ecaaf34e18",
+      "End": "3bc4501f55514205ac35ba8d9ceb085e",
+      "Id": "e201ca8a33394a4f83155bbdde67a2ea",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [
+    "1aeb9ac2-54f1-4786-b432-6208fdb09eb9",
+    "1c749b42-28ba-4a9b-948c-6a0cf9194eb0",
+    "2be4e33c-6d0e-4d4e-b305-c72ac8463407",
+    "2a7910e0-eedd-4c36-a10d-4b2d998f4808",
+    "3c60a5f1-3978-41f1-83cd-6ad256bf9e6c"
+  ],
+  "NodeLibraryDependencies": [
+    {
+      "Name": "MEPover",
+      "Version": "2024.9.25",
+      "ReferenceType": "Package",
+      "Nodes": [
+        "0ab7bc1e942d4ddb87d293a587de0720",
+        "847abeb506c74cfe87e3c8c222c31162",
+        "6f9396b2040445a3b08275e191dcc72c",
+        "29092aa289dd4c508ca1071b1d3a9301",
+        "43854d4b244c40e1b3199b960bfbbb9c"
+      ]
+    }
+  ],
+  "Thumbnail": "",
+  "GraphDocumentationURL": null,
+  "ExtensionWorkspaceData": [
+    {
+      "ExtensionGuid": "28992e1d-abb9-417f-8b1b-05e053bee670",
+      "Name": "Properties",
+      "Version": "2.16",
+      "Data": {}
+    },
+    {
+      "ExtensionGuid": "DFBD9CC0-DB40-457A-939E-8C8555555A9D",
+      "Name": "Generative Design",
+      "Version": "3.0",
+      "Data": {}
+    }
+  ],
+  "Author": "",
+  "Linting": {
+    "activeLinter": "None",
+    "activeLinterId": "7b75fb44-43fd-4631-a878-29f4d5d8399a",
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": true,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "2.16.1.2727",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "Background Preview",
+      "EyeX": -15886.884765625,
+      "EyeY": -1404.6136474609375,
+      "EyeZ": -5869.48095703125,
+      "LookX": 1.1220703125,
+      "LookY": -1.214599609375,
+      "LookZ": -5.4189453125,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Name": "Conduit.ByLines",
+        "ShowGeometry": true,
+        "Id": "0ab7bc1e942d4ddb87d293a587de0720",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 2324.6651519766338,
+        "Y": 1110.6195148082008
+      },
+      {
+        "Name": "MEP Connector info+",
+        "ShowGeometry": false,
+        "Id": "847abeb506c74cfe87e3c8c222c31162",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": -880.33608221599786,
+        "Y": 1203.22713565267
+      },
+      {
+        "Name": "Select Model Element",
+        "ShowGeometry": true,
+        "Id": "1954ad5e627a4cdcb25a36bb22c770b2",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": -1261.9981742621344,
+        "Y": 1029.7558772438736
+      },
+      {
+        "Name": "Connector.IsConnected",
+        "ShowGeometry": true,
+        "Id": "6f9396b2040445a3b08275e191dcc72c",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": -400.14744799501761,
+        "Y": 1455.7508194105815
+      },
+      {
+        "Name": "List.FilterByBoolMask",
+        "ShowGeometry": true,
+        "Id": "dfb52256ce2041dcb88d5ed555b4a6c7",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": -38.782619087899661,
+        "Y": 1365.5707454414855
+      },
+      {
+        "Name": "Element.Parameters",
+        "ShowGeometry": true,
+        "Id": "1fd2ea25ddcd478b911d2ad632c31906",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": -314.09699838699532,
+        "Y": 498.14503186355319
+      },
+      {
+        "Name": "Connector.Direction",
+        "ShowGeometry": true,
+        "Id": "29092aa289dd4c508ca1071b1d3a9301",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 330.67180267649553,
+        "Y": 1412.4750574214693
+      },
+      {
+        "Name": "Code Block",
+        "ShowGeometry": true,
+        "Id": "7690aa8cfe154a0685f523f9d12d2554",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 771.19362031369587,
+        "Y": 1521.647610232736
+      },
+      {
+        "Name": "Vector.Scale",
+        "ShowGeometry": true,
+        "Id": "3cb715ef8fb44e309a02ae8fe5a6d2f8",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 1084.5800773674209,
+        "Y": 1348.0003753311294
+      },
+      {
+        "Name": "Point.Add",
+        "ShowGeometry": true,
+        "Id": "4ca5f6bad41743cb87d608c81aaf0a74",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 1411.8644436415104,
+        "Y": 1215.5117248023128
+      },
+      {
+        "Name": "Connector.Location",
+        "ShowGeometry": true,
+        "Id": "43854d4b244c40e1b3199b960bfbbb9c",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 312.5308059464827,
+        "Y": 1204.1126807105541
+      },
+      {
+        "Name": "Line.ByStartPointEndPoint",
+        "ShowGeometry": true,
+        "Id": "4ae3ff33154e455c9b80ab7991ab801a",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "X": 1814.3857969012638,
+        "Y": 1041.5368354015236
+      }
+    ],
+    "Annotations": [],
+    "X": 667.87990411133842,
+    "Y": -91.211411555108043,
+    "Zoom": 0.42455922570047783
+  }
+}
