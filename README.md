@@ -34,7 +34,9 @@ The tools were originally developed for Revit 2022. The shared `lib/revit/compat
 
 ## Credits 🙏
 
-- Antonio Rojas – author and maintainer.
+- Ing. Arq. Antonio Rojas – author and maintainer.
+- Ing. Arq. Ivan Rodriguez - author.
+- Ing. Arq. Isaac Manzano Nuñez - author.
 - Smart Align: Gui Talarico (PyRevitPlus).
 - pyRevitMEP-based tools: Cyril Waechter.
 - Magic 3D View: original idea by Pangolin Tools, original version by Stéphane Rospars Dupin.
