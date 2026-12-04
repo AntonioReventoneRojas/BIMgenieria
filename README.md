@@ -1,6 +1,6 @@
 # BIMgeniería - MEP engineering tools
 
-![BIMgenieria ribbon](BIMgenieria.extension/Images_Readme/2024-11-11-Revit-1438.png)
+![BIMgenieria ribbon](Images_Readme/2025-Revit-1438.png)
 
 BIMgeniería is my own [pyRevit](https://github.com/pyrevitlabs/pyRevit) extension to make BIM modelling, design and documentation of MEP projects (electrical, piping, ducts, conduits, cable trays and telecom) faster.
 
@@ -24,9 +24,8 @@ The **BIMgenieria** ribbon tab is organized in the following panels. Many tools 
 
 1. Download the repository as .zip.
 2. Open CMD and run the following commands (adjust the path to the downloaded .zip):
-   ```
+   ```bat
    pyrevit extend ui BIMgenieria https://github.com/AntonioReventoneRojas/BIMgenieria --dest="%APPDATA%\pyRevit\extensions" --branch=main
-   ```
 3. Restart Revit, or reload pyRevit from its tab.
 
 ## Revit Versions ⌛
