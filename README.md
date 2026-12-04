@@ -24,17 +24,10 @@ The **BIMgenieria** ribbon tab is organized in the following panels. Many tools 
 
 1. Download the repository as .zip.
 2. Open CMD and run the following commands (adjust the path to the downloaded .zip):
-   ```bat
-   cd /d "%appdata%\pyRevit\Extensions"
-   tar -xf "%USERPROFILE%\Downloads\BIMgenieria.zip"
-   pyrevit extensions paths add "%appdata%\pyRevit\Extensions"
-   pyrevit reload
    ```
-3. Make sure the extracted folder is named `BIMgenieria.extension` (it must contain `BIMgenieria.tab` and `lib`). Rename it if needed:
-   ```bat
-   ren "%appdata%\pyRevit\Extensions\<extracted folder>" BIMgenieria.extension
+   pyrevit extend ui BIMgenieria https://github.com/AntonioReventoneRojas/BIMgenieria --dest="%APPDATA%\pyRevit\extensions" --branch=main
    ```
-4. Restart Revit, or reload pyRevit from its tab.
+3. Restart Revit, or reload pyRevit from its tab.
 
 ## Revit Versions ⌛
 
@@ -42,7 +35,9 @@ The tools were originally developed for Revit 2022. The shared `lib/revit/compat
 
 ## Credits 🙏
 
-- Antonio Rojas – author and maintainer.
+- Ing. Arq. Antonio Rojas – author and maintainer.
+- Ing. Arq. Ivan Rodriguez - author.
+- Ing. Arq. Isaac Manzano Nuñez - author.
 - Smart Align: Gui Talarico (PyRevitPlus).
 - pyRevitMEP-based tools: Cyril Waechter.
 - Magic 3D View: original idea by Pangolin Tools, original version by Stéphane Rospars Dupin.
