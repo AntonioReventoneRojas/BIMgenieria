@@ -1,0 +1,5 @@
+title:
+  en_us: "Section Box Links"
+layout:
+  - 3DSectionBoxLink.pushbutton
+  - Configuracion.pushbutton

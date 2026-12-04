@@ -1,7 +1,8 @@
 layout:
-  - Dev
-  - Info
-  - FileManager
-  - Model
+  - Info 
+  - Routing
+  - Modify
+  - View
   - Electrical
-  - Plumbing
+  - Telecom
+  - Quick_Tools
