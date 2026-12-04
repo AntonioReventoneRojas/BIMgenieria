@@ -1,6 +1,6 @@
 # BIMgeniería - MEP engineering tools
 
-![BIMgenieria ribbon](BIMgenieria.extension/Images_Readme/2024-11-11-Revit-1438.png)
+![BIMgenieria ribbon](Images_Readme/2024-11-11-Revit-1438.png)
 
 BIMgeniería is my own [pyRevit](https://github.com/pyrevitlabs/pyRevit) extension to make BIM modelling, design and documentation of MEP projects (electrical, piping, ducts, conduits, cable trays and telecom) faster.
 
