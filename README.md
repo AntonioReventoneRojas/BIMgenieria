@@ -25,16 +25,8 @@ The **BIMgenieria** ribbon tab is organized in the following panels. Many tools 
 1. Download the repository as .zip.
 2. Open CMD and run the following commands (adjust the path to the downloaded .zip):
    ```bat
-   cd /d "%appdata%\pyRevit\Extensions"
-   tar -xf "%USERPROFILE%\Downloads\BIMgenieria.zip"
-   pyrevit extensions paths add "%appdata%\pyRevit\Extensions"
-   pyrevit reload
-   ```
-3. Make sure the extracted folder is named `BIMgenieria.extension` (it must contain `BIMgenieria.tab` and `lib`). Rename it if needed:
-   ```bat
-   ren "%appdata%\pyRevit\Extensions\<extracted folder>" BIMgenieria.extension
-   ```
-4. Restart Revit, or reload pyRevit from its tab.
+   pyrevit extend ui BIMgenieria https://github.com/AntonioReventoneRojas/BIMgenieria --dest="%APPDATA%\pyRevit\extensions" --branch=main
+3. Restart Revit, or reload pyRevit from its tab.
 
 ## Revit Versions ⌛
 
