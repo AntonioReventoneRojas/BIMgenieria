@@ -1,0 +1,14 @@
+title:
+  fr_fr: Déconnecter
+  en_us: Disconnect
+tooltip:
+  fr_fr: |
+    Décconnecter tous les connecteurs d’un objet.
+
+    Auteur : Cyril Waechter (issu de pyRevitMEP).
+  en_us: |
+    Disconnect all connector of an element
+
+    Author: Cyril Waechter (from pyRevitMEP).
+help_url: "{{youtube}}"
+author: "Cyril Waechter"

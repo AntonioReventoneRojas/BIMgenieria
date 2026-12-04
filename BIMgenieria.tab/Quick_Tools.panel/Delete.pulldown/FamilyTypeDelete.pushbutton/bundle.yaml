@@ -1,0 +1,16 @@
+title:
+  fr_fr: Type
+  en_us: Type
+tooltip:
+  fr_fr: |
+    Supprimer le type de la famille sélectionnée du projet.
+
+    Auteur : Cyril Waechter (issu de pyRevitMEP).
+  en_us: |
+    Delete selected family types from project.
+
+    Author: Cyril Waechter (from pyRevitMEP).
+help_url: "{{youtube}}"
+author: "Cyril Waechter"
+
+context: selection

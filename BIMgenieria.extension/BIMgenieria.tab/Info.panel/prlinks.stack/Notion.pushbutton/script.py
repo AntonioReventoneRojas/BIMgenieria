@@ -1,7 +1,0 @@
-import webbrowser
-
-# URL que quieres abrir
-url = "https://pyrevitlabs.notion.site/Developer-Docs-2c88f3ecccde422d9504e20b6b9e04f8"
-
-# Abre en el navegador predeterminado
-webbrowser.open(url)

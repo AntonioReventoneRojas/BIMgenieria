@@ -1,0 +1,16 @@
+title:
+  fr_fr: Système
+  en_us: System
+tooltip:
+  fr_fr: |
+    Supprimer les systèmes MEP des éléments sélectionnés.
+
+    Auteur : Cyril Waechter (issu de pyRevitMEP).
+  en_us: |
+    Delete MEP system of selected objects.
+
+    Author: Cyril Waechter (from pyRevitMEP).
+help_url: "{{youtube}}"
+author: "Cyril Waechter"
+
+context: selection

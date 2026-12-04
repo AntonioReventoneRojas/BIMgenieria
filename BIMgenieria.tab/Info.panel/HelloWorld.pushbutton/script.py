@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-__title__ = "Hello pyRevit"
+__title__ = "Hello\npyRevit"
 __author__ = "AntonioReventoneRojas"
 
 #IMPORTS

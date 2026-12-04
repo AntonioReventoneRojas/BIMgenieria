@@ -1,0 +1,14 @@
+title:
+  fr_fr: Paramètre de projet
+  en_us: Project parameter
+tooltip:
+  fr_fr: |
+    Supprimer les paramètres de projet y compris ceux qui sont masqués.
+
+    Auteur : Cyril Waechter (issu de pyRevitMEP).
+  en_us: |
+    Delete project parameters including hidden ones.
+
+    Author: Cyril Waechter (from pyRevitMEP).
+help_url: "{{youtube}}"
+author: "Cyril Waechter"
