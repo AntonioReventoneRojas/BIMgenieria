@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
 __title__ = "Hello\npyRevit"
+__doc__ = """Shows information about the BIMgenieria toolset, repository and contact links.
+
+Author: Ing. Arq. Antonio Rojas"""
 __author__ = "AntonioReventoneRojas"
 
 #IMPORTS
@@ -23,18 +26,18 @@ from System.Collections.Generic import List
 #---------------------------------------------------------------
 #CODE START HERE
 
-output.print_md("#BIMgeniería - MEP engeenering tools")
+output.print_md("#BIMgenieria - MEP engineering tools")
 print( """This is my own pyRevit toolset to make easier my BIM modelling, design and calculation of MEP projects.
 
 This project started on 2024 and still in development.
 
-New ideas are wellcome. :hammer_and_pick:
+New ideas are welcome. :hammer_and_pick:
 
 Author: Ing. Arq. Antonio Rojas
 """)
 output.print_html('<a href="https://www.linkedin.com/in/joseantonioolguinrojas/">LinkedIn :bust_in_silhouette:</a>')
-output.print_html('<a href=https://github.com/AntonioReventoneRojas/BIMgenieria">Repositorio de GitHub :card_index_dividers:</a>')
-output.print_html('<a href=https://github.com/AntonioReventoneRojas/BIMgenieria/issues">¿Encontraste un Bug? :lady_beetle:</a>')
+output.print_html('<a href=https://github.com/AntonioReventoneRojas/BIMgenieria">GitHub repository :card_index_dividers:</a>')
+output.print_html('<a href=https://github.com/AntonioReventoneRojas/BIMgenieria/issues">Found a bug? :lady_beetle:</a>')
 
 
 

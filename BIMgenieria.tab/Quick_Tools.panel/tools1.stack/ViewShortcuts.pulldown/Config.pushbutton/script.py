@@ -1,8 +1,20 @@
 # -*- coding: utf-8 -*-
+#========SCRIPT INFO========
+__title__ = "Config View\nShortcuts"
+__doc__   = """
+====== Description =====
+Stores the active view in one of the 5 view shortcut slots, so it can be opened later with the Shortcut buttons.
+
+====== How to =====
+1. Open the view you want to store (it must be the active view).
+2. Click the button and choose the shortcut slot (Shortcut 1 to 5).
+3. A confirmation dialog shows the view saved in that slot.
+4. Use the Shortcut 1-4 buttons to jump back to the stored views.
+Tip: assign keyboard shortcuts to the Shortcut buttons for fast navigation.
+
+Author: Ing. Arq. Antonio Rojas
 """
-View Shortcuts Configurator Tool
-Stores and manages view shortcuts for future use in Revit
-"""
+#========IMPORTS========
 
 import os
 import json

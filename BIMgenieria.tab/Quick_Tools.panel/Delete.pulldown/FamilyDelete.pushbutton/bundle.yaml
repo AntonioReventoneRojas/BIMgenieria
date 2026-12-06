@@ -10,7 +10,6 @@ tooltip:
     Delete selected families from project.
 
     Author: Cyril Waechter (from pyRevitMEP).
-help_url: "{{youtube}}"
 author: "Cyril Waechter"
 
 context: selection

@@ -1,8 +1,19 @@
 # -*- coding: utf-8 -*-
+#========SCRIPT INFO========
+__title__ = "Shortcut 4"
+__doc__   = """
+====== Description =====
+Opens and makes active the view stored in view shortcut 4.
+
+====== How to =====
+1. First store a view in slot 4 with the "Config Shortcuts" button of this pulldown (open the view, then pick Shortcut 4).
+2. Click this button to jump to that view.
+If the stored view was deleted from the project, a message asks you to reconfigure the shortcut.
+Tip: assign a keyboard shortcut to this button for fast navigation.
+
+Author: Ing. Arq. Antonio Rojas
 """
-Open View Shortcut 4
-Opens and makes current the view stored in Shortcut 4
-"""
+#========IMPORTS========
 
 import os
 import json
@@ -120,7 +131,7 @@ def main():
                          "No shortcut configuration found.\n\nPlease run the configurator tool first.")
         return
     
-    # Step 2: Get Shortcut 3 data
+    # Step 2: Get Shortcut 4 data
     shortcut4_data = shortcut_data.get("Shortcut4")
     
     if not shortcut4_data:

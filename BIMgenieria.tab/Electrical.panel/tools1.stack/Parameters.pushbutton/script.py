@@ -1,8 +1,22 @@
 # -*- coding: utf-8 -*-
-__title__= "Family Parameters" #Name of the button displayed in Revit UI
-__doc__= """ Only works on family editor 
-    Create electrical parameters in families.
-""" #Description of the button displayed in Revit UI
+#========SCRIPT INFO========
+__title__ = "Family\nParameters"
+__doc__   = """
+====== Description =====
+Creates the standard electrical family parameters (Voltage, Apparent
+Load, Power Factor and, on Revit 2022 or earlier, Number of Poles,
+Load Classification and Load Sub-Classification Motor) and sets
+default values on them.
+
+====== How to =====
+Only works in the Family Editor.
+1. Open an electrical family in the Family Editor.
+2. Click the button.
+3. Parameters that already exist are skipped; the result of each step
+   is printed in the output window.
+
+Author: Ing. Arq. Antonio Rojas
+"""
 
 # pyRevit Extra MetaTags (optional)
 __author__= "Antonio Rojas"
@@ -55,22 +69,22 @@ path_scrypt = os.path.dirname(__file__)             #Absolute path to folder whe
 #---------------------------------------------------------------
 #CODE START HERE
 
-# Verificar si estamos en el editor de familias
+# Check whether we are in the Family Editor
 if not doc.IsFamilyDocument:
-    TaskDialog.Show("Error", "Este script solo funciona en el Editor de Familias")
+    TaskDialog.Show("Error", "This script only works in the Family Editor")
     raise SystemExit
 
-# Transacción para crear parámetros
+# Transaction to create parameters
 t = Transaction(doc, "Create Electrical Parameters")
 t.Start()
 
 try:
 
-    #Revisar la versión de Revit
+    #Check the Revit version
     version = int(doc.Application.VersionNumber)
 
     if version <= 2022:
-        # Definir los parámetros a crear
+        # Define the parameters to create
         parameters_to_create = [
             {
                 "name": "Number of Poles",
@@ -104,10 +118,10 @@ try:
             }
         ]
 
-#POR AHORA NO ENCUENTRO MANERA DE CREAR EL PARÁMETRO LOAD CLASSIFICATION, NI EL PARÁMETRO LOAD CLASSIFICATION MOTOR
-#LA REVIT API NO ESPECIFICA UN SPECTTYPEID PARA ESE TIPO DE PARÁMETROS
+#FOR NOW I CANNOT FIND A WAY TO CREATE THE LOAD CLASSIFICATION PARAMETER, NOR THE LOAD SUB-CLASSIFICATION MOTOR PARAMETER
+#THE REVIT API DOES NOT SPECIFY A SPECTYPEID FOR THOSE PARAMETER TYPES
     elif version >= 2022:
-        # Definir los parámetros a crear
+        # Define the parameters to create
         parameters_to_create = [
             # {
             #     "name": "Number of Poles",
@@ -143,71 +157,71 @@ try:
 
 
 
-    # Obtener el manager de parámetros de familia
+    # Get the family parameter manager
     family_manager = doc.FamilyManager
 
-    # Crear cada parámetro
+    # Create each parameter
     for param in parameters_to_create:
         try:
-            # Verificar si el parámetro ya existe
+            # Check whether the parameter already exists
             existing_param = family_manager.get_Parameter(param["name"])
 
             if existing_param is None:
-                # Crear el parámetro si no existe
+                # Create the parameter if it does not exist
                 family_manager.AddParameter(
                     param["name"],
                     param["group"],
                     param["type"],
-                    False  # False para parámetros de tipo
+                    False  # False for type parameters
                 )
-                print("Parámetro creado: " + param["name"])
+                print("Parameter created: " + param["name"])
 
             else:
-                print("El parámetro ya existe: " + param["name"])
+                print("The parameter already exists: " + param["name"])
 
         except Exception as param_error:
-            print("Error al crear el parámetro {0}: {1}".format(param["name"],str(param_error)))
+            print("Error creating parameter {0}: {1}".format(param["name"],str(param_error)))
 
 
     t.Commit()
-    print("Parámetros creados exitosamente")
+    print("Parameters created successfully")
 
 except Exception as e:
     t.RollBack()
-    print(("Error al crear los parámetros: " + str(e)))
+    print(("Error creating the parameters: " + str(e)))
 
 
 
-# Transacción para establecer valores
+# Transaction to set values
 t = Transaction(doc, "Set Parameter Values")
 t.Start()
 
 try:
     family_manager = doc.FamilyManager
 
-    # Obtener todas las clasificaciones de carga (Load Classifications) disponibles
+    # Get all available Load Classifications
     load_classifications = FilteredElementCollector(doc) \
         .OfClass(DB.Electrical.ElectricalLoadClassification) \
         .ToElements()
 
-    # Validar si hay clasificaciones disponibles
+    # Check whether classifications are available
     if load_classifications:
-        # Tomar la primera clasificación de carga y obtener su Element ID
+        # Take the first load classification and get its Element ID
         first_load_classification = load_classifications[0]
         load_class_element_id = first_load_classification.Id
 
-    #CONVERTIR VOLTAGE A INTERNAL UNITS
+    #CONVERT VOLTAGE TO INTERNAL UNITS
     value_voltage = 127
     units = UnitTypeId.Volts
     value_voltage_internal = UnitUtils.ConvertToInternalUnits(value_voltage, units)
 
-    # CONVERTIR POTENCIA APARENTE A INTERNAL UNITS
+    # CONVERT APPARENT POWER TO INTERNAL UNITS
     value_app_load = 180
     units = UnitTypeId.Watts
     value_app_load_internal = UnitUtils.ConvertToInternalUnits(value_app_load, units)
 
 
-    # Definir los valores a establecer
+    # Define the values to set
     parameter_values = {
         "Number of Poles": 3,
         "Load Classification": load_class_element_id,
@@ -217,24 +231,24 @@ try:
         "Load Sub-Classification Motor": False
     }
 
-    # Establecer los valores
+    # Set the values
     for param_name, value in parameter_values.iteritems():
         try:
             param = family_manager.get_Parameter(param_name)
             if param:
                 family_manager.Set(param, value)
-                # print ("Valor establecido para {0}: {1}".format(param_name, value))
+                # print ("Value set for {0}: {1}".format(param_name, value))
             else:
-                print ("No se encontró el parámetro: {0}".format(param_name))
+                print ("Parameter not found: {0}".format(param_name))
         except Exception as set_error:
-            print ("Error al establecer valor para {0}: {1}".format(param_name,str(set_error)))
+            print ("Error setting value for {0}: {1}".format(param_name,str(set_error)))
 
     t.Commit()
-    print ("Valores establecidos exitosamente")
+    print ("Values set successfully")
 
 except Exception as e:
     t.RollBack()
-    print ("Error al establecer los valores: " + str(e))
+    print ("Error setting the values: " + str(e))
 
 #CODE ENDS HERE
 #---------------------------------------------------------------

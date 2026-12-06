@@ -1,8 +1,19 @@
 # -*- coding: utf-8 -*-
+#========SCRIPT INFO========
+__title__ = "Shortcut 3"
+__doc__   = """
+====== Description =====
+Opens and makes active the view stored in view shortcut 3.
+
+====== How to =====
+1. First store a view in slot 3 with the "Config Shortcuts" button of this pulldown (open the view, then pick Shortcut 3).
+2. Click this button to jump to that view.
+If the stored view was deleted from the project, a message asks you to reconfigure the shortcut.
+Tip: assign a keyboard shortcut to this button for fast navigation.
+
+Author: Ing. Arq. Antonio Rojas
 """
-Open View Shortcut 3
-Opens and makes current the view stored in Shortcut 3
-"""
+#========IMPORTS========
 
 import os
 import json

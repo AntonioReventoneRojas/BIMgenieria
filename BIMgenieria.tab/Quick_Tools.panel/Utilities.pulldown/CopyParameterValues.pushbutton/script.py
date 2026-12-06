@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
 #========SCRIPT INFO========
 __title__ = "Copy parameters"
-__doc__ = """ 
-====== How to =====
-Select elements before running.
-Choose source parameter and target parameter.
-Click Rewrite.
+__doc__ = """
+====== Description =====
+Copies parameter values from one parameter to another, element by element, for the selected elements. Works with instance and type parameters. Supports Text, Number, Integer, Yes/No, ElementId and number-as-string values.
 
-====== Parameters =====
-Copies parameter values element by element.
-Supports Text, Number, Integer, Yes/No, ElementId and number-as-string.
+====== How to =====
+1. Select the elements in the model.
+2. Run the tool.
+3. Choose the source parameter (values to copy from) and the target parameter (to write).
+4. Click Rewrite.
 
 Author: Ing. Arq. Antonio Rojas
 """
@@ -112,7 +112,7 @@ def set_param_value(target_param, source_param):
         raw_text = source_text or source_value_string or safe_strtype(source_value or "")
         clean_text = raw_text.strip().lower()
 
-        if clean_text in ["yes", "true", "si", "sí", "1"]:
+        if clean_text in ["yes", "true", "1"]:
             target_param.Set(1)
             return True
 
@@ -176,13 +176,13 @@ class CopyParamsWindow(forms.WPFWindow):
         self.rewrite_btn = self.FindName("rewrite_btn")
 
         if not self.source_cb:
-            forms.alert("No encontré el ComboBox source_cb en ui.xaml.", exitscript=True)
+            forms.alert("The ComboBox source_cb was not found in ui.xaml.", exitscript=True)
 
         if not self.target_cb:
-            forms.alert("No encontré el ComboBox target_cb en ui.xaml.", exitscript=True)
+            forms.alert("The ComboBox target_cb was not found in ui.xaml.", exitscript=True)
 
         if not self.rewrite_btn:
-            forms.alert("No encontré el botón rewrite_btn en ui.xaml.", exitscript=True)
+            forms.alert("The button rewrite_btn was not found in ui.xaml.", exitscript=True)
 
         labels = sorted(self.item_by_label.keys())
 
@@ -205,7 +205,7 @@ class CopyParamsWindow(forms.WPFWindow):
         target_label = self.target_cb.SelectedItem
 
         if not source_label or not target_label:
-            forms.alert("Selecciona un parámetro origen y un parámetro destino.", exitscript=False)
+            forms.alert("Select a source parameter and a target parameter.", exitscript=False)
             return
 
         source_info = self.item_by_label[source_label]
@@ -275,7 +275,7 @@ class CopyParamsWindow(forms.WPFWindow):
                     failed += 1
 
         forms.alert(
-            "Proceso terminado.\n\nCopiados: {0}\nFallidos / saltados: {1}".format(copied, failed),
+            "Process finished.\n\nCopied: {0}\nFailed / skipped: {1}".format(copied, failed),
             exitscript=False
         )
 
@@ -285,7 +285,7 @@ class CopyParamsWindow(forms.WPFWindow):
 selection = list(revit.get_selection())
 
 if not selection:
-    forms.alert("Selecciona elementos antes de ejecutar el script.", exitscript=True)
+    forms.alert("Select elements before running the script.", exitscript=True)
 
 doc = revit.doc
 common_keys = None
@@ -327,7 +327,7 @@ for element in selection:
         common_keys = common_keys.intersection(element_keys)
 
 if not common_keys:
-    forms.alert("No hay parámetros comunes entre todos los objetos seleccionados.", exitscript=True)
+    forms.alert("There are no common parameters among all the selected elements.", exitscript=True)
 
 item_by_label = {}
 

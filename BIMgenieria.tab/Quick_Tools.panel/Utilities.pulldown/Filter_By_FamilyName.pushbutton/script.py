@@ -1,7 +1,10 @@
 # -*- coding: utf-8 -*-
 #========SCRIPT INFO========
 __title__ = "Filter By Family Name"
-__doc__ = """ 
+__doc__ = """
+====== Description =====
+Filters the current selection by Family and Family Type. Elements are grouped by Family and Type so you can keep or remove whole groups from the selection.
+
 ====== How to =====
 Step 1: Select elements in Revit.
 Step 2: Run this tool.

@@ -22,7 +22,7 @@
             <Setter Property="FontFamily" Value="Segoe UI"/>
         </Style>
 
-        <!-- Botones estilo Windows clásico -->
+        <!-- Classic Windows style buttons -->
         <Style TargetType="Button">
             <Setter Property="Height" Value="24"/>
             <Setter Property="MinWidth" Value="88"/>
@@ -60,7 +60,7 @@
             </Grid.ColumnDefinitions>
 
             <TextBlock Grid.Column="0"
-                       Text="Category:"
+                       Text="Owner:"
                        Margin="2,0,0,4"/>
 
             <TextBlock Grid.Column="1"

@@ -18,9 +18,9 @@ uidoc   = __revit__.ActiveUIDocument                #type: UIDocument
 #FUNCTIONS
 #---------------------------------------------------------------
 
-#CÁLCULO DE CORRIENTE NOMINAL
+#NOMINAL CURRENT CALCULATION
 def calcular_corriente_nominal(fases, carga_instalada, voltage):
-    """Calcula la corriente de nominal."""
+    """Calculates the nominal current."""
     if fases == 1:
         corriente_nominal = carga_instalada / (voltage * 0.9)
     elif fases == 2:
@@ -33,7 +33,7 @@ def calcular_corriente_nominal(fases, carga_instalada, voltage):
     return corriente_nominal
 
 
-#OBTENER LA SECCIÓN TRANSVERSAL DEL CONDUCTOR
+#GET THE CONDUCTOR CROSS-SECTION
 def seccion_del_conductor(seccion_text):
     # Definir el diccionario
     dict1 = {

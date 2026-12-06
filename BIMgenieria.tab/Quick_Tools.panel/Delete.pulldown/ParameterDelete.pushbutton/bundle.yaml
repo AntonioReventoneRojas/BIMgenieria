@@ -10,5 +10,4 @@ tooltip:
     Delete project parameters including hidden ones.
 
     Author: Cyril Waechter (from pyRevitMEP).
-help_url: "{{youtube}}"
 author: "Cyril Waechter"

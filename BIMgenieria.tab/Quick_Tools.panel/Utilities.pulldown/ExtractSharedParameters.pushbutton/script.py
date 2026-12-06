@@ -1,9 +1,13 @@
 # -*- coding: utf-8 -*-
 #========SCRIPT INFO========
 __title__ = "Shared Params Info to CSV"
-__doc__ = """ 
-Lists all shared parameter names, worksharing info, and GUID, 
-and exports them to a CSV file on Desktop.
+__doc__ = """
+====== Description =====
+Lists all shared parameter names, worksharing info, and GUID,
+and exports them to a CSV file on the Desktop.
+
+====== How to =====
+Click the button. The CSV file (shared_params_info_with_guid.csv) is saved on the Desktop and the folder opens automatically.
 Author: Ing. Arq. Antonio Rojas
 """
 #========IMPORTS========
@@ -16,7 +20,7 @@ import os
 
 doc = revit.doc
 
-# Encabezados para CSV (lista de listas)
+# CSV headers (list of lists)
 data = [
     ["ElementId", "UniqueId", "GuidValue", "ParameterName", "Creator", "LastChangedBy"]
 ]
@@ -31,7 +35,7 @@ for param_elem in collector:
     unique_id = param_elem.UniqueId                  # string
     guid_value = param_elem.GuidValue                # System.Guid
 
-    # convertir GUID a string legible
+    # convert GUID to a readable string
     guid_str = str(guid_value) if guid_value else "N/A"
 
     # Worksharing info
@@ -39,7 +43,7 @@ for param_elem in collector:
     creator = wti.Creator if wti else "N/A"
     last_changed = wti.LastChangedBy if wti else "N/A"
 
-    # Fila CSV
+    # CSV row
     data.append([
         eid,
         unique_id,
@@ -49,16 +53,16 @@ for param_elem in collector:
         last_changed
     ])
 
-#=== RUTA AL ESCRITORIO ===#
+#=== DESKTOP PATH ===#
 desktop_dir = System.Environment.GetFolderPath(System.Environment.SpecialFolder.Desktop)
 csv_filename = "shared_params_info_with_guid.csv"
 filepath = os.path.join(desktop_dir, csv_filename)
 
-#=== EXPORTAR CON MANEJO DE ERRORES ===#
+#=== EXPORT WITH ERROR HANDLING ===#
 try:
     script.dump_csv(data, filepath)
-    forms.alert("✅CSV exportado exitosamente en:\n\n{}".format(filepath),warn_icon=False)
-    # Abrir la carpeta en el explorador
+    forms.alert("✅CSV exported successfully to:\n\n{}".format(filepath),warn_icon=False)
+    # Open the folder in Explorer
     os.startfile(desktop_dir)
 except Exception as e:
-    forms.alert("Error al exportar CSV:\n{}".format(str(e)))
+    forms.alert("Error exporting CSV:\n{}".format(str(e)))
