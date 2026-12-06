@@ -10,5 +10,4 @@ tooltip:
     Disconnect all connector of an element
 
     Author: Cyril Waechter (from pyRevitMEP).
-help_url: "{{youtube}}"
 author: "Cyril Waechter"

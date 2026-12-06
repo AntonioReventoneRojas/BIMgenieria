@@ -1,16 +1,18 @@
 # -*- coding: utf-8 -*-
 #========SCRIPT INFO========
 __title__ = "Z Axis"
-__doc__ = """ 
-Gira los elementos seleccionados alrededor del eje seleccionado.
+__doc__ = """
+====== Description =====
+Rotates the selected elements 90 degrees around the global Z axis. The pivot point is the origin of each element (or the center of its bounding box in the active view when it has no transform).
+
 ====== How to =====
-Selecciona uno o varios elementos en el modelo y ejecuta el script.
+Select one or more elements in the model and click the button.
 
 Author: Ing. Arq. Antonio Rojas
 """
 #========IMPORTS========
 import math
-from pyrevit import revit, forms, script      
+from pyrevit import revit, forms, script
 from Autodesk.Revit.DB import (
     Line,
     XYZ,
@@ -20,54 +22,50 @@ from Autodesk.Revit.DB import (
 
 #========MAIN SCRIPT========
 
-# --- Definir documento y UI document ---
+# --- Define document and UI document ---
 doc = revit.doc
 uidoc = revit.uidoc
 
-# --- Parámetros de usuario ---
-grados = 90      # Ángulo en grados
+# --- User parameters ---
+grados = 90      # Angle in degrees
 basis_map = {
     "X Axis": XYZ.BasisX,
     "Y Axis": XYZ.BasisY,
     "Z Axis": XYZ.BasisZ
 }
 
-selected_axis = forms.CommandSwitchWindow.show(
-    list(basis_map.keys()),
-    title="Selecciona el eje de rotación"
-)
+selected_axis = "Z Axis"
 
-# Si no hay selección, salimos
+# If there is no axis, exit
 if not selected_axis:
     script.exit()
 
-# Aquí sí buscamos en basis_map usando la clave exacta que devolvió el diálogo
+# Look up the basis vector in basis_map using the exact key
 basis_vec = basis_map.get(selected_axis, XYZ.BasisZ)
 
-# --- Conversión a radianes ---
+# --- Convert to radians ---
 angulo_rad = math.radians(grados)
 
-# --- Obtener selección actual ---
+# --- Get current selection ---
 sel_ids = uidoc.Selection.GetElementIds()
 if not sel_ids:
-    forms.alert("No hay elementos seleccionados.")
+    forms.alert("No elements selected.")
+    script.exit()
 
-
-
-# --- Iniciar transacción y rotar ---
-t = Transaction(doc, "Rotar selección alrededor de Z")
+# --- Start transaction and rotate ---
+t = Transaction(doc, "Rotate selection around Z axis")
 t.Start()
 for el_id in sel_ids:
     el = doc.GetElement(el_id)
-    # Punto de pivote (origin)
+    # Pivot point (origin)
     try:
         origin = el.GetTransform().Origin
     except:
-        # Si no tiene Transform, usar centro de su BoundingBox en la vista activa
+        # If it has no Transform, use the center of its BoundingBox in the active view
         bb = el.get_BoundingBox(doc.ActiveView)
         origin = (bb.Min + bb.Max) / 2
-    # Definir línea de eje Z en ese origen
+    # Define the axis line through that origin
     axis_line = Line.CreateBound(origin, origin + basis_vec)
-    # Rotar el elemento
+    # Rotate the element
     ElementTransformUtils.RotateElement(doc, el_id, axis_line, angulo_rad)
 t.Commit()

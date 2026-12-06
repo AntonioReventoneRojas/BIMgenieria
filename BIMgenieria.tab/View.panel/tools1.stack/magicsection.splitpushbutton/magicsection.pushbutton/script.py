@@ -1,7 +1,10 @@
 # -*- coding: utf-8 -*-
 #========SCRIPT INFO========
 __title__ = "Magic\nSection"
-__doc__ = """ 
+__doc__ = """
+====== Description =====
+Repositions the stored (configured) section view by picking an origin, end and depth point.
+The section view is recreated in place with its name, scale, detail level, template and discipline preserved.
 ====== How to =====
 1. Run the tool from a plan view or a 3D view.
 2. Select the direction mode: Orthogonal or Free.
@@ -51,7 +54,7 @@ uidoc = revit.uidoc
 logger = script.get_logger()
 
 # ---------------------------------------------------------------------------
-# Parametros ajustables (en pies, unidades internas de Revit)
+# Adjustable parameters (in feet, Revit internal units)
 # ---------------------------------------------------------------------------
 CROSS_SIZE = 0.6
 TICK_SIZE = 1.0
@@ -62,13 +65,13 @@ BOX_HEIGHT = 30.0
 MIN_DEPTH = 0.5
 
 FORBIDDEN_VIEW_TYPES = (ViewType.Elevation, ViewType.Section)
-PREVIEW_COLOR = ColorWithTransparency(255, 100, 0, 0)  # naranja, opaco
+PREVIEW_COLOR = ColorWithTransparency(255, 100, 0, 0)  # orange, opaque
 CONFIG_FILE_ID = 'selected_section_view_config'
 
 
 # ---------------------------------------------------------------------------
-# Construccion de Edge (a, b, color) - puntos XYZ crudos, sin geometria
-# de Revit de por medio
+# Edge construction (a, b, color) - raw XYZ points, no Revit geometry
+# involved
 # ---------------------------------------------------------------------------
 
 def cross_edges(center, size=CROSS_SIZE):
@@ -97,32 +100,32 @@ def arrow_edges(base_point, arrow_dir, length, head=ARROW_HEAD):
 
 
 def set_preview(server, edges):
-    """Reemplaza el preview del server y fuerza el redibujado."""
+    """Replaces the server preview and forces a redraw."""
     server.meshes = [Mesh(edges, [])] if edges else []
     uidoc.UpdateAllOpenViews()
 
 
 def load_existing_config():
-    """Carga la configuracion existente de la vista de seccion."""
+    """Loads the existing section view configuration."""
     try:
         data_file = script.get_instance_data_file(CONFIG_FILE_ID, add_cmd_name=False)
         
         if os.path.exists(data_file):
             with open(data_file, 'r') as f:
                 config_data = json.load(f)
-            logger.debug("Configuracion cargada: {}".format(config_data))
+            logger.debug("Configuration loaded: {}".format(config_data))
             return config_data
         else:
-            logger.debug("No se encontro configuracion existente")
+            logger.debug("No existing configuration found")
             return None
             
     except Exception as e:
-        logger.error("Error cargando configuracion: {}".format(str(e)))
+        logger.error("Error loading configuration: {}".format(str(e)))
         return None
 
 
 def get_stored_section_view():
-    """Obtiene la vista de seccion almacenada en la configuracion."""
+    """Gets the section view stored in the configuration."""
     try:
         config_data = load_existing_config()
         
@@ -137,19 +140,19 @@ def get_stored_section_view():
         view_element = doc.GetElement(element_id)
         
         if view_element and isinstance(view_element, ViewSection):
-            logger.debug("Vista de seccion recuperada: {}".format(view_element.Name))
+            logger.debug("Section view retrieved: {}".format(view_element.Name))
             return view_element
         else:
-            logger.warning("El ID almacenado no corresponde a una vista de seccion valida")
+            logger.warning("The stored ID does not correspond to a valid section view")
             return None
             
     except Exception as e:
-        logger.error("Error recuperando vista de seccion: {}".format(str(e)))
+        logger.error("Error retrieving section view: {}".format(str(e)))
         return None
 
 
 def get_section_view_family_type(original_section):
-    """Obtiene el ViewFamilyType de la seccion original o el primero disponible."""
+    """Gets the ViewFamilyType of the original section or the first available one."""
     original_type_id = original_section.GetTypeId()
     if original_type_id != ElementId.InvalidElementId:
         return doc.GetElement(original_type_id)
@@ -162,13 +165,13 @@ def get_section_view_family_type(original_section):
 
 
 def validate_active_view():
-    """Verifica que la vista activa sea compatible con la herramienta."""
+    """Checks that the active view is compatible with the tool."""
     view = doc.ActiveView
     if view.ViewType in FORBIDDEN_VIEW_TYPES:
         forms.alert(
-            "Esta herramienta no puede usarse en vistas de tipo "
-            "Elevation o Section.\n\nCambia a una vista de planta "
-            "(o 3D) e intenta de nuevo.",
+            "This tool cannot be used in views of type "
+            "Elevation or Section.\n\nSwitch to a plan view "
+            "(or 3D) and try again.",
             title="Modify Section View",
             exitscript=True
         )
@@ -176,80 +179,80 @@ def validate_active_view():
 
 
 # ---------------------------------------------------------------------------
-# Flujo principal
+# Main flow
 # ---------------------------------------------------------------------------
 
 def main():
-    """Funcion principal que ejecuta el flujo de modificacion de la vista de seccion."""
+    """Main function that runs the section view modification flow."""
     
-    # Validar vista activa
+    # Validate active view
     validate_active_view()
     
-    # Obtener la vista de seccion configurada
+    # Get the configured section view
     section_to_modify = get_stored_section_view()
     
     if section_to_modify is None:
         forms.alert(
-            "No se encontro una vista de seccion configurada.\n\n"
-            "Ejecuta primero la herramienta 'Config Section View' "
-            "para seleccionar una vista de seccion.",
+            "No configured section view was found.\n\n"
+            "First run the 'Config Magic Section' tool "
+            "to select a section view.",
             title="Modify Section View",
             exitscript=True
         )
     
-    logger.debug("Modificando vista: {} (Id {})".format(
+    logger.debug("Modifying view: {} (Id {})".format(
         section_to_modify.Name, 
         section_to_modify.Id.IntegerValue
     ))
 
-    # Seleccionar modo de direccion
+    # Select direction mode
     selected_mode = forms.CommandSwitchWindow.show(
-        ['Orthogonal', 'Libre'],
-        message='Selecciona el modo de direccion para la seccion:'
+        ['Orthogonal', 'Free'],
+        message='Select the direction mode for the section:'
     )
 
     if not selected_mode:
-        logger.debug("Operacion cancelada por el usuario en seleccion de modo")
+        logger.debug("Operation cancelled by the user at mode selection")
         return
 
     ortho_mode = (selected_mode == 'Orthogonal')
 
-    # Inicializar servidor de preview
+    # Initialize preview server
     server = Server(
         uidoc=uidoc,
         name="Modify Section Preview",
-        description="Preview temporal de modificacion de seccion"
+        description="Temporary preview of section modification"
     )
 
     try:
         # ------------------------------------------------------------
-        # PASO 1: Pick Origin -> overlay temporal (cruz)
+        # STEP 1: Pick Origin -> temporary overlay (cross)
         # ------------------------------------------------------------
-        origin = uidoc.Selection.PickPoint("Selecciona el punto de origen de la seccion")
+        origin = uidoc.Selection.PickPoint("Select the section origin point")
         set_preview(server, cross_edges(origin))
 
         # ------------------------------------------------------------
-        # PASO 2: Pick End -> reemplaza el overlay por linea + ticks
+        # STEP 2: Pick End -> replaces the overlay with line + ticks
         # ------------------------------------------------------------
-        end_pt = uidoc.Selection.PickPoint("Selecciona el punto final de la seccion")
+        end_pt = uidoc.Selection.PickPoint("Select the section end point")
 
         if origin.DistanceTo(end_pt) < 0.1:
             set_preview(server, [])
-            forms.alert("Los puntos de origen y final estan demasiado cerca. "
-                        "Operacion cancelada.",
+            forms.alert("The origin and end points are too close. "
+                        "Operation cancelled.",
                         title="Modify Section View")
             return
 
         vec = end_pt - origin
 
         if ortho_mode:
-            # Fuerza la direccion al eje predominante
+            # Force the direction to the dominant axis
             if abs(vec.X) >= abs(vec.Y):
                 direction = XYZ(1 if vec.X >= 0 else -1, 0, 0)
             else:
                 direction = XYZ(0, 1 if vec.Y >= 0 else -1, 0)
 
-            # Proyecta el punto final sobre ese eje
+            # Project the end point onto that axis
             length = vec.DotProduct(direction)
             end_pt = origin + direction * length
         else:
@@ -261,15 +264,15 @@ def main():
         set_preview(server, edges)
 
         # ------------------------------------------------------------
-        # PASO 3: Pick Depth -> reemplaza por caja + flecha y recrea
-        #         la ViewSection
+        # STEP 3: Pick Depth -> replaces with box + arrow and recreates
+        #         the ViewSection
         # ------------------------------------------------------------
-        depth_pt = uidoc.Selection.PickPoint("Selecciona la profundidad de la seccion")
+        depth_pt = uidoc.Selection.PickPoint("Select the section depth")
 
         view_dir = direction.CrossProduct(XYZ.BasisZ).Normalize()
 
-        # Evita reflejar la vista: si el pick quedo del otro lado,
-        # se intercambian origin/end en vez de invertir un solo eje.
+        # Avoid mirroring the view: if the pick landed on the other side,
+        # swap origin/end instead of inverting a single axis.
         if (depth_pt - origin).DotProduct(view_dir) < 0:
             origin, end_pt = end_pt, origin
             direction = (end_pt - origin).Normalize()
@@ -290,15 +293,15 @@ def main():
         box_edges += arrow_edges(mid_pt, view_dir, min(depth_dist, 2.0))
         set_preview(server, box_edges)
 
-        # ---- Recrear la ViewSection --------------------------------
+        # ---- Recreate the ViewSection --------------------------------
         vft = get_section_view_family_type(section_to_modify)
         if vft is None:
-            forms.alert("No se encontro ningun ViewFamilyType de tipo "
-                        "Section en el proyecto.",
+            forms.alert("No ViewFamilyType of type "
+                        "Section was found in the project.",
                         title="Modify Section View")
             return
 
-        # Guardar propiedades de la vista original
+        # Store properties of the original view
         original_section_id = section_to_modify.Id
         original_name = section_to_modify.Name
         original_scale = section_to_modify.Scale
@@ -310,7 +313,7 @@ def main():
         except:
             original_discipline = None
 
-        # Crear el BoundingBox para la nueva seccion
+        # Create the BoundingBox for the new section
         transform = Transform.Identity
         transform.Origin = mid_pt
         transform.BasisX = direction
@@ -324,18 +327,18 @@ def main():
         section_box.Min = XYZ(-half_length, -BOX_BELOW, -FRONT_CLIP)
         section_box.Max = XYZ(half_length, BOX_HEIGHT, depth_dist)
 
-        # Transaccion unica: eliminar original y crear nueva
-        t = Transaction(doc, "Modificar ViewSection Configurada")
+        # Single transaction: delete original and create new
+        t = Transaction(doc, "Modify Configured ViewSection")
         t.Start()
         
         try:
-            # Eliminar la seccion original
+            # Delete the original section
             doc.Delete(original_section_id)
             
-            # Crear la nueva seccion
+            # Create the new section
             new_section = ViewSection.CreateSection(doc, vft.Id, section_box)
             
-            # Restaurar propiedades importantes
+            # Restore important properties
             new_section.Name = original_name
             new_section.Scale = original_scale
             new_section.DetailLevel = original_detail_level
@@ -351,26 +354,26 @@ def main():
             
             t.Commit()
             
-            logger.debug("Seccion modificada exitosamente: {} (Nuevo Id {})".format(
+            logger.debug("Section modified successfully: {} (Nuevo Id {})".format(
                 new_section.Name, 
                 new_section.Id.IntegerValue
             ))
             
-            # Activar la nueva vista
+            # Activate the new view
             uidoc.ActiveView = new_section
             
         except Exception as ex:
             t.RollBack()
-            logger.error("Error al modificar la seccion: {}".format(str(ex)))
+            logger.error("Error modifying the section: {}".format(str(ex)))
             raise
 
     except OperationCanceledException:
-        logger.debug("Operacion cancelada por el usuario")
+        logger.debug("Operation cancelled by the user")
         
     except Exception as ex:
-        logger.error("Error inesperado: {}".format(str(ex)))
+        logger.error("Unexpected error: {}".format(str(ex)))
         forms.alert(
-            "Ocurrio un error al modificar la vista de seccion.\n"
+            "An error occurred while modifying the section view.\n"
             "Error: {}".format(str(ex)),
             title="Modify Section View"
         )

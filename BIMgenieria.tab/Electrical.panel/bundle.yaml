@@ -1,5 +1,4 @@
-layout:  
+layout:
   - CheckBalance
-  - Unifilar
-  - normativa
+  - OneLineDiagram
   - tools1

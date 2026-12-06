@@ -1,22 +1,24 @@
 # -*- coding: utf-8 -*-
 #========SCRIPT INFO========
 __title__ = "Filter\nOwner"
-__doc__ = """ 
+__doc__ = """
+====== Description =====
+Filters the current selection by Worksharing Owner. The window groups the selected elements by the user who currently owns them, and lets you keep only the elements of the checked groups.
+
 ====== How to =====
-Selecciona elementos en Revit y ejecuta la herramienta.
+1. Select elements in Revit and run the tool.
+2. Check one or more Owners in the window.
+3. Click Apply or OK to leave only the elements of those groups selected.
 
-La ventana agrupa la selección actual por Owner de Worksharing.
-Marca uno o más Owners y presiona Apply u OK para dejar seleccionados
-solo los elementos de esos grupos.
-
-Ejemplo:
+Example:
 No Owner ---- 9578
 Owner 1  ---- 58
 Owner 2  ---- 8566
 
 ====== Parameters =====
-No Owner: elementos sin owner.
-Owner: usuario que actualmente tiene ownership del elemento.
+No Owner: elements without an owner.
+Owner: user who currently has ownership of the element.
+The model must be workshared.
 
 Author: Ing. Arq. Antonio Rojas
 """
@@ -30,12 +32,12 @@ from pyrevit import framework
 from pyrevit import HOST_APP
 
 
-# Revit API desde wrapper pyRevit
+# Revit API from the pyRevit wrapper
 ElementId = DB.ElementId
 WorksharingUtils = DB.WorksharingUtils
 
 
-# .NET / WPF desde wrapper pyRevit
+# .NET / WPF from the pyRevit wrapper
 Windows = framework.Windows
 Media = framework.Windows.Media
 
@@ -224,14 +226,14 @@ selected_ids = get_current_selection_ids(uidoc)
 
 if not selected_ids:
     forms.alert(
-        "No hay elementos seleccionados.\n\nSelecciona elementos primero y vuelve a ejecutar la herramienta.",
+        "No elements selected.\n\nSelect elements first and run the tool again.",
         title="Filter Owner",
         exitscript=True
     )
 
 if not doc.IsWorkshared:
     forms.alert(
-        "El modelo actual no está en Worksharing.\n\nLa herramienta necesita un modelo workshared para consultar Owners.",
+        "The current model is not workshared.\n\nThe tool needs a workshared model to query Owners.",
         title="Filter Owner",
         exitscript=True
     )

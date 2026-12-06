@@ -27,7 +27,7 @@ def to_meters(value):
 
 def calculate_in_nominal(apparent_current, e_fu, e_fa, e_ft, e_wf):
     """
-    Calcula la intensidad nominal E_DIN.
+    Calculates the nominal current E_DIN.
 
     Formula:
         ((Apparent Current * E_FU * 1.25) / (E_FA * E_FT)) / E_WF

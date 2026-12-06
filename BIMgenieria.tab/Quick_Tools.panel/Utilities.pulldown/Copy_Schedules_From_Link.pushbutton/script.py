@@ -1,12 +1,16 @@
 # -*- coding: utf-8 -*-
 #========SCRIPT INFO========
 __title__ = "Copy Schedules From Link"
-__doc__ = """ 
+__doc__ = """
+====== Description =====
+Copies schedule views from a loaded Revit link into the current document.
+
 ====== How to =====
 1. Run the tool.
 2. Select a loaded Revit link.
 3. Select one or more schedule views.
 4. The selected schedules will be copied into the current document.
+   (Existing types with duplicate names in the current document are reused.)
 
 ====== Parameters =====
 - Source Revit Link: loaded Revit link instance.
@@ -14,7 +18,6 @@ __doc__ = """
 
 Author: Ing. Arq. Antonio Rojas
 """
-
 #========IMPORTS========
 import clr
 
@@ -26,14 +29,15 @@ from pyrevit import revit, DB, forms, script
 
 
 #========UTILITY FUNCTIONS========
+class DuplicateTypeNamesHandler(DB.IDuplicateTypeNamesHandler):
+    """Use destination types when duplicate type names are found."""
+
+    def OnDuplicateTypeNamesFound(self, args):
+        return DB.DuplicateTypeAction.UseDestinationTypes
 
 
-#========MAIN FUNCTION========
-def main():
-    current_doc = revit.doc
-    output = script.get_output()
-
-    # STEP 1: Collect loaded Revit links from the current document.
+def get_loaded_revit_links(current_doc):
+    """Return loaded Revit link instances with their linked documents."""
     link_data = []
 
     link_instances = (
@@ -53,8 +57,76 @@ def main():
 
             link_data.append({
                 "display_name": display_name,
+                "instance": link_instance,
                 "document": linked_doc
             })
+
+    return link_data
+
+
+def get_schedule_views(linked_doc):
+    """Return valid schedule views from the linked document."""
+    schedules = []
+
+    all_schedules = (
+        DB.FilteredElementCollector(linked_doc)
+        .OfClass(DB.ViewSchedule)
+        .ToElements()
+    )
+
+    for schedule in all_schedules:
+        if schedule.IsTemplate:
+            continue
+
+        if schedule.ViewType != DB.ViewType.Schedule:
+            continue
+
+        # Skip internal or special schedules when the API exposes these flags.
+        if hasattr(schedule, "IsInternalKeynoteSchedule"):
+            if schedule.IsInternalKeynoteSchedule:
+                continue
+
+        if hasattr(schedule, "IsTitleblockRevisionSchedule"):
+            if schedule.IsTitleblockRevisionSchedule:
+                continue
+
+        schedules.append(schedule)
+
+    schedules.sort(key=lambda x: x.Name)
+
+    return schedules
+
+
+def copy_schedules(source_doc, target_doc, selected_schedules):
+    """Copy selected schedule views from source document to target document."""
+    copied_ids = []
+
+    element_ids = List[DB.ElementId]()
+
+    for schedule in selected_schedules:
+        element_ids.Add(schedule.Id)
+
+    copy_options = DB.CopyPasteOptions()
+    copy_options.SetDuplicateTypeNamesHandler(DuplicateTypeNamesHandler())
+
+    with revit.Transaction("Copy Schedules From Revit Link", doc=target_doc):
+        copied_ids = DB.ElementTransformUtils.CopyElements(
+            source_doc,
+            element_ids,
+            target_doc,
+            DB.Transform.Identity,
+            copy_options
+        )
+
+    return copied_ids
+
+
+#========MAIN FUNCTION========
+def main():
+    current_doc = revit.doc
+    output = script.get_output()
+
+    link_data = get_loaded_revit_links(current_doc)
 
     if not link_data:
         forms.alert(
@@ -63,11 +135,7 @@ def main():
             exitscript=True
         )
 
-    # STEP 2: Let the user select the source Revit link.
-    link_options = []
-
-    for item in link_data:
-        link_options.append(item["display_name"])
+    link_options = [item["display_name"] for item in link_data]
 
     selected_link_name = forms.SelectFromList.show(
         link_options,
@@ -98,38 +166,7 @@ def main():
         )
 
     source_doc = selected_link_data["document"]
-
-    # STEP 3: Collect valid schedule views from the selected linked document.
-    schedules = []
-
-    all_schedules = (
-        DB.FilteredElementCollector(source_doc)
-        .OfClass(DB.ViewSchedule)
-        .ToElements()
-    )
-
-    for schedule in all_schedules:
-        if schedule.IsTemplate:
-            continue
-
-        if schedule.ViewType != DB.ViewType.Schedule:
-            continue
-
-        try:
-            if schedule.IsInternalKeynoteSchedule:
-                continue
-        except:
-            pass
-
-        try:
-            if schedule.IsTitleblockRevisionSchedule:
-                continue
-        except:
-            pass
-
-        schedules.append(schedule)
-
-    schedules.sort(key=lambda x: x.Name)
+    schedules = get_schedule_views(source_doc)
 
     if not schedules:
         forms.alert(
@@ -138,11 +175,7 @@ def main():
             exitscript=True
         )
 
-    # STEP 4: Let the user select one or more schedules to copy.
-    schedule_names = []
-
-    for schedule in schedules:
-        schedule_names.append(schedule.Name)
+    schedule_names = [schedule.Name for schedule in schedules]
 
     selected_schedule_names = forms.SelectFromList.show(
         schedule_names,
@@ -171,26 +204,9 @@ def main():
             exitscript=True
         )
 
-    # STEP 5: Convert selected schedules into a .NET ElementId list.
-    element_ids = List[DB.ElementId]()
-
-    for schedule in selected_schedules:
-        element_ids.Add(schedule.Id)
-
-    # STEP 6: Copy the selected schedules into the current document.
-    copy_options = DB.CopyPasteOptions()
-
     try:
-        with revit.Transaction("Copy Schedules From Revit Link", doc=current_doc):
-            copied_ids = DB.ElementTransformUtils.CopyElements(
-                source_doc,
-                element_ids,
-                current_doc,
-                DB.Transform.Identity,
-                copy_options
-            )
+        copied_ids = copy_schedules(source_doc, current_doc, selected_schedules)
 
-        # STEP 7: Show copied schedules in the pyRevit output window.
         copied_data = []
 
         for copied_id in copied_ids:

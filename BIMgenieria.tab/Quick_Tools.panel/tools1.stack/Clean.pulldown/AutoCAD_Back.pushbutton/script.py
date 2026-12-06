@@ -1,104 +1,90 @@
 # -*- coding: utf-8 -*-
-__title__= "Clean AutoCAD trash files" #Name of the button displayed in Revit UI
-__doc__= """Version 1.0
-Description:
-Clean dwl2, dwl and bak files in 
-selected folder.
+#========SCRIPT INFO========
+__title__ = "Clean AutoCAD trash files"
+__doc__   = """
+====== Description =====
+Deletes AutoCAD trash files (.dwl, .dwl2 and .bak) from a selected folder, optionally including its subfolders.
+
+====== How to =====
+1. Click the button and pick the folder to clean.
+2. Choose whether subfolders should be searched too.
+3. Review the number of files found and confirm the deletion.
+Warning: deleted files are permanently removed.
 
 Author: Ing. Arq. Antonio Rojas
-
-""" #Description of the button displayed in Revit UI
-
+"""
 # pyRevit Extra MetaTags (optional)
-__author__= "Antonio Rojas"
+__author__ = "Antonio Rojas"
 
-#IMPORTS
-#---------------------------------------------------------------
-import os, sys, datetime                                    #Regular imports
+#========IMPORTS========
+import os, sys, datetime
 
 import pyrevit.revit.db.query
-from Autodesk.Revit.DB import *                             #Import DB Classes
-from Autodesk.Revit.UI import *                             #Import UI Classes
-from Autodesk.Revit.DB.Electrical import  *                 #Import discipline modules
+from Autodesk.Revit.DB import *
+from Autodesk.Revit.UI import *
+from Autodesk.Revit.DB.Electrical import *
 
-#pyRevit Imports
+# pyRevit
 from pyrevit import forms, revit, script
 
-#.NET Imports
+# .NET
 import clr
 clr.AddReference('System')
 from System.Collections.Generic import List
-#List_example = List[ElementId]()
 
-#VARIABLES
-#---------------------------------------------------------------
+#========VARIABLES========
 doc     = __revit__.ActiveUIDocument.Document       #type: Document
 uidoc   = __revit__.ActiveUIDocument                #type: UIDocument
 from Autodesk.Revit.ApplicationServices import *
 app     = __revit__.Application                     #type: Application
-active_view = doc.ActiveView                        #Get current view
-path_scrypt = os.path.dirname(__file__)             #Absolute path to folder where sript is ocated
+active_view = doc.ActiveView                        # Get current view
+path_scrypt = os.path.dirname(__file__)             # Absolute path to the folder where the script is located
 
-#GLOBAL VARIABLES
+#========MAIN========
 
-#FUNCTIONS
-#---------------------------------------------------------------
-
-
-#CLASSES
-#---------------------------------------------------------------
-
-
-#MAIN
-#---------------------------------------------------------------
-#CODE START HERE
-
-# Solicita la ruta de carpeta al usuario
+# Ask the user for the folder path
 folder_path = forms.pick_folder()
 
-# Verifica si la ruta es válida
+# Check that the path is valid
 if folder_path:
-    # Pregunta al usuario si quiere buscar en subcarpetas
-    include_subfolders = forms.alert("¿Quieres buscar en subcarpetas también?", yes=True, no=True)
+    # Ask the user whether to search subfolders too
+    include_subfolders = forms.alert("Do you want to search subfolders too?", yes=True, no=True)
 
-    # Define las extensiones de archivo a buscar
+    # Define the file extensions to search for
     extensions_to_delete = [".dwl2", ".dwl", ".bak"]
 
-    # Encuentra archivos con las extensiones especificadas
+    # Find files with the specified extensions
     files_to_delete = []
     if include_subfolders:
-        # Busca en la carpeta y en sus subcarpetas
+        # Search the folder and its subfolders
         for root, _, files in os.walk(folder_path):
             files_to_delete.extend(
                 os.path.join(root, f) for f in files if any(f.endswith(ext) for ext in extensions_to_delete)
             )
     else:
-        # Busca solo en la carpeta seleccionada, sin incluir subcarpetas
+        # Search only the selected folder, without subfolders
         files_to_delete = [
             os.path.join(folder_path, f) for f in os.listdir(folder_path)
             if os.path.isfile(os.path.join(folder_path, f)) and any(f.endswith(ext) for ext in extensions_to_delete)
         ]
 
-    # Muestra el número de archivos encontrados
+    # Show the number of files found
     file_count = len(files_to_delete)
     if file_count > 0:
-        # Pide confirmación al usuario
-        confirmation = forms.alert("Se encontraron {0} archivos para eliminar. ¿Quieres continuar?".format(file_count),
+        # Ask the user for confirmation
+        confirmation = forms.alert("{0} files were found to delete. Do you want to continue?".format(file_count),
                                     ok=False,
                                     yes=True,
                                     no=True)
 
-        # Si el usuario confirma, borra los archivos
+        # If the user confirms, delete the files
         if confirmation:
             for file_path in files_to_delete:
                 os.remove(file_path)
-            forms.alert("Archivos eliminados exitosamente.")
+            forms.alert("Files deleted successfully.")
         else:
-            forms.alert("Operación cancelada por el usuario.")
+            forms.alert("Operation cancelled by the user.")
     else:
-        forms.alert("No se encontraron archivos con las extensiones especificadas en la carpeta.")
+        forms.alert("No files with the specified extensions were found in the folder.")
 else:
-    forms.alert("No se seleccionó ninguna carpeta.")
-
-#CODE ENDS HERE
-#---------------------------------------------------------------
+    forms.alert("No folder was selected.")

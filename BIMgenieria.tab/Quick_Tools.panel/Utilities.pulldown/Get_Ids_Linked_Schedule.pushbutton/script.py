@@ -1,14 +1,12 @@
 # -*- coding: utf-8 -*-
 #========SCRIPT INFO========
-__title__ = "Elementos en Schedule"
-__doc__ = """ 
-====== How to =====
-Ejecutar desde una vista de Schedule activa.
-El script lista los elementos visibles en el schedule activo.
-Si encuentra instancias de Revit Link, intenta revisar el documento vinculado.
+__title__ = "Schedule Elements"
+__doc__ = """
+====== Description =====
+Lists the elements visible in the active schedule. If it finds Revit Link instances, it also lists the elements of the linked model (filtered by the schedule category).
 
-====== Parameters =====
-No requiere parámetros.
+====== How to =====
+Run it from an active Schedule view. The results are shown in the pyRevit output window as a table (Source, Document, ElementId, Category, Name).
 
 Author: Ing. Arq. Antonio Rojas
 """
@@ -18,7 +16,7 @@ from Autodesk.Revit.DB import FilteredElementCollector, ViewSchedule, RevitLinkI
 
 #========UTILITY FUNCTIONS========
 def get_element_category_name(element):
-    """Devuelve el nombre de categoría o texto vacío si no existe."""
+    """Returns the category name, or an empty string if there is none."""
     if not element:
         return ""
 
@@ -30,7 +28,7 @@ def get_element_category_name(element):
 
 
 def get_element_name(element):
-    """Devuelve un nombre legible del elemento."""
+    """Returns a readable name for the element."""
     if not element:
         return "<None>"
 
@@ -48,7 +46,7 @@ def get_element_name(element):
 
 
 def get_schedule_category_id(schedule):
-    """Devuelve la categoría principal del schedule si existe."""
+    """Returns the main category of the schedule if it exists."""
     try:
         category_id = schedule.Definition.CategoryId
         if category_id and category_id != ElementId.InvalidElementId:
@@ -60,7 +58,7 @@ def get_schedule_category_id(schedule):
 
 
 def collect_host_schedule_elements(doc, schedule):
-    """Colecta elementos visibles en el schedule del documento host."""
+    """Collects the elements visible in the schedule of the host document."""
     return list(
         FilteredElementCollector(doc, schedule.Id)
         .WhereElementIsNotElementType()
@@ -69,7 +67,7 @@ def collect_host_schedule_elements(doc, schedule):
 
 
 def collect_link_elements_by_schedule_category(link_doc, category_id):
-    """Colecta elementos del link usando la categoría del schedule."""
+    """Collects linked-model elements using the schedule category."""
     collector = FilteredElementCollector(link_doc).WhereElementIsNotElementType()
 
     if category_id:
@@ -87,7 +85,7 @@ def main():
 
     if not isinstance(active_view, ViewSchedule):
         output.print_md("### Error")
-        output.print_md("La vista activa no es un Schedule.")
+        output.print_md("The active view is not a Schedule.")
         return
 
     schedule = active_view
@@ -96,8 +94,8 @@ def main():
     host_elements = collect_host_schedule_elements(doc, schedule)
     all_elements = []
 
-    output.print_md("### Schedule activo: `{}`".format(schedule.Name))
-    output.print_md("Elementos encontrados en host: **{}**".format(len(host_elements)))
+    output.print_md("### Active schedule: `{}`".format(schedule.Name))
+    output.print_md("Elements found in host: **{}**".format(len(host_elements)))
 
     for element in host_elements:
         if isinstance(element, RevitLinkInstance):
@@ -129,11 +127,11 @@ def main():
 
     output.print_table(
         table_data=table_data,
-        title="Elementos recolectados",
-        columns=["Origen", "Documento", "ElementId", "Categoría", "Nombre"]
+        title="Collected elements",
+        columns=["Source", "Document", "ElementId", "Category", "Name"]
     )
 
-    output.print_md("### Total elementos listados: **{}**".format(len(all_elements)))
+    output.print_md("### Total elements listed: **{}**".format(len(all_elements)))
 
 
 main()

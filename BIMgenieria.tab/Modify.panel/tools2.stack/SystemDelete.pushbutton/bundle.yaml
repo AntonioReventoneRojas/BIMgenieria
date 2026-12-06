@@ -10,7 +10,6 @@ tooltip:
     Delete MEP system of selected objects.
 
     Author: Cyril Waechter (from pyRevitMEP).
-help_url: "{{youtube}}"
 author: "Cyril Waechter"
 
 context: selection

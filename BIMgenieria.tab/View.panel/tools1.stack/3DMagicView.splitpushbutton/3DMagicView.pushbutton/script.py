@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 #========SCRIPT INFO========
 __title__ = "Magic 3D View"
-__doc__ = """
+__doc__   = """
+====== Description =====
 Modify section box of the configured 3D view based on
 a rectangular selection. Works on floor plans, ceiling and
 section views.

@@ -3,13 +3,13 @@
 __title__ = "Bloom"
 __doc__   = """
 ====== Description =====
-Create a pice of linear mep element from each connector
+Creates a piece of linear MEP element from each open connector
 of the selected fitting. 
-works with pipes, conduits, ducts and cable trays.
+Works with pipes, conduits, ducts and cable trays.
 ====== How to =====
 1- Run the tool.
 2- Select desired fitting.
-3- Choose default or specify category to use.
+3- Choose Default (first available type) or pick a reference element to copy its type.
 
 Author: Ing. Arq. Antonio Rojas
 """
@@ -30,9 +30,9 @@ doc = revit.doc
 uidoc = revit.uidoc
 
 # =========================================================
-# CLASES
+# CLASSES
 # =========================================================
-# Filtro de selección que solo acepta fittings
+# Selection filter that only accepts fittings
 class FittingsSelectionFilter(UI.Selection.ISelectionFilter):
     def AllowElement(self, element):
         if not element.Category:
@@ -50,7 +50,7 @@ class FittingsSelectionFilter(UI.Selection.ISelectionFilter):
     def AllowReference(self, reference, point):
         return False
 
-# Filtro de selección que solo acepta MEP Elements
+# Selection filter that only accepts MEP elements
 class MEPElementsSelectionFilter(UI.Selection.ISelectionFilter):
     def AllowElement(self, element):
         if not element.Category:
@@ -107,7 +107,7 @@ try:
                             "Select Pipe, Duct, Conduit or Cable Tray fitting."
                             )
 except:
-    sys.exit()  # Usuario canceló
+    sys.exit()  # User cancelled
     
 fitting = doc.GetElement(picked_ref.ElementId)  
 level_id = fitting.LevelId
@@ -127,7 +127,7 @@ while selected_option == None:
 if selected_option == "Cancel":
     script.exit()
 
-# --- Opción Default ---
+# --- Default option ---
 if selected_option == "Default":
     fitting_cat = str(fitting.Category.BuiltInCategory)
 
@@ -141,11 +141,11 @@ if selected_option == "Default":
 
     if mep_elem_type is None:
         forms.alert(
-            "No hay tipos de elementos disponibles en el proyecto.",
+            "No element types are available in the project.",
             exitscript=True
         )
 
-# --- Opción Pick Element ---
+# --- Pick Element option ---
 elif selected_option == "Pick Element":
     try:
         with forms.WarningBar(
@@ -159,25 +159,25 @@ elif selected_option == "Pick Element":
             )
 
     except:
-        forms.alert("Selección cancelada.", exitscript=True)
+        forms.alert("Selection cancelled.", exitscript=True)
 
     if not mep_ref:
         forms.alert(
-            "No se pudo acceder al elemento seleccionado.",
+            "Could not access the selected element.",
             exitscript=True
         )
 
-    # Obtener tipo del elemento seleccionado
+    # Get type of the selected element
     mep_pipe = doc.GetElement(mep_ref.ElementId)
     mep_elem_type = doc.GetElement(mep_pipe.GetTypeId())
 
 
 
 created = []
-# Manejo de transacciones con rpw
+# Transaction handling with rpw
 with db.Transaction("Create and Connect Conduits"):
     for conn in disconnected_con:
-        # --- Shape del conector ---
+        # --- Connector shape ---
         if conn.Shape == DB.ConnectorProfileType.Round:
             diameter = conn.Radius * 2
             length = diameter * 20
@@ -196,7 +196,7 @@ with db.Transaction("Create and Connect Conduits"):
         else:
             continue
 
-        # --- Detectar categoría del fitting ---
+        # --- Detect fitting category ---
         fitting_category = fitting.Category.BuiltInCategory 
         
         element = None
@@ -227,7 +227,7 @@ with db.Transaction("Create and Connect Conduits"):
             continue
 
 
-        # --- Buscar conector más cercano del nuevo elemento ---
+        # --- Find nearest connector of the new element ---
         new_connectors = element.ConnectorManager.Connectors
         nearest = None
         min_dist = None
@@ -237,7 +237,7 @@ with db.Transaction("Create and Connect Conduits"):
                 min_dist = dist
                 nearest = c
 
-        # --- Ajustar parámetros según categoría ---
+        # --- Adjust parameters by category ---
         if fitting_category == DB.BuiltInCategory.OST_ConduitFitting:
             diam_param = element.get_Parameter(DB.BuiltInParameter.RBS_CONDUIT_DIAMETER_PARAM)
             if diam_param and not diam_param.IsReadOnly:
